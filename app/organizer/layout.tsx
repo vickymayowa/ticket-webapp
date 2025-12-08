@@ -1,5 +1,6 @@
-import { Header } from '@/components/header'
+
 import { Metadata } from 'next'
+import { OrganizerSidebar } from "@/components/organizer-sidebar"
 
 export const metadata: Metadata = {
   title: 'Event Dashboard - EventHub',
@@ -12,9 +13,9 @@ export default function OrganizerLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      <Header />
-      <main className="py-8">
+    <div className="flex">
+      <main className="py-8 flex">
+        <OrganizerSidebar />
         {children}
       </main>
     </div>
