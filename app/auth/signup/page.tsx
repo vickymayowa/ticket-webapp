@@ -7,7 +7,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Loader2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { Spinner } from "@/components/ui/spinner"
 import usePaystackAutoResolve from "@/hooks/usePaystackAutoResolve"
 
@@ -84,218 +84,192 @@ export default function page() {
 
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex flex-col">
-            <div className="p-4">
-                <Link href="/" className="inline-flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors">
-                    <ArrowLeft className="w-4 h-4" />
-                    Back to Home
-                </Link>
+        <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="flex flex-col space-y-2 text-center mb-8">
+                <h1 className="text-3xl font-bold tracking-tight text-slate-900">Create an account</h1>
+                <p className="text-sm text-slate-500">
+                    Get started with EventHub today
+                </p>
             </div>
 
-            <div className="flex-1 flex items-center justify-center px-4">
-                <div className="w-full max-w-md">
-                    <div className="bg-white rounded-2xl shadow-xl p-8">
-                        <div className="mb-8">
-                            <h1 className="text-3xl font-bold text-slate-900 mb-2">Create account</h1>
-                            <p className="text-slate-600">Join EventHub today</p>
-                        </div>
+            {error && (
+                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm font-medium">{error}</div>
+            )}
 
-                        {error && (
-                            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">{error}</div>
-                        )}
-
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-2">First Name</label>
-                                    <input
-                                        type="text"
-                                        value={firstName}
-                                        onChange={(e) => setFirstName(e.target.value)}
-                                        placeholder="John"
-                                        required
-                                        className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-2">Last Name</label>
-                                    <input
-                                        type="text"
-                                        value={lastName}
-                                        onChange={(e) => setLastName(e.target.value)}
-                                        placeholder="Doe"
-                                        required
-                                        className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                                    />
-                                </div>
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
-                                <input
-                                    type="email"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="you@example.com"
-                                    required
-                                    className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-2">Password</label>
-                                <input
-                                    type="password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    placeholder="••••••••"
-                                    required
-                                    className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-2">Confirm Password</label>
-                                <input
-                                    type="password"
-                                    value={confirmPassword}
-                                    onChange={(e) => setConfirmPassword(e.target.value)}
-                                    placeholder="••••••••"
-                                    required
-                                    className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                                />
-                            </div>
-
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-3">Account Type</label>
-                                <div className="space-y-2">
-                                    <label
-                                        className="flex items-center p-3 border-2 border-slate-200 rounded-lg cursor-pointer hover:border-blue-400 transition-colors"
-                                        style={{ borderColor: role === "user" ? "#2563eb" : undefined }}
-                                    >
-                                        <input
-                                            type="radio"
-                                            name="role"
-                                            value="user"
-                                            checked={role === "user"}
-                                            onChange={(e) => setRole(e.target.value as "user")}
-                                            className="w-4 h-4 accent-blue-600"
-                                        />
-                                        <div className="ml-3 flex-1">
-                                            <span className="font-medium text-slate-900">Ticket Buyer</span>
-                                            <p className="text-xs text-slate-600">Browse and buy tickets to events</p>
-                                        </div>
-                                    </label>
-
-                                    <label
-                                        className="flex items-center p-3 border-2 border-slate-200 rounded-lg cursor-pointer hover:border-blue-400 transition-colors"
-                                        style={{ borderColor: role === "organizer" ? "#2563eb" : undefined }}
-                                    >
-                                        <input
-                                            type="radio"
-                                            name="role"
-                                            value="organizer"
-                                            checked={role === "organizer"}
-                                            onChange={(e) => setRole(e.target.value as "organizer")}
-                                            className="w-4 h-4 accent-blue-600"
-                                        />
-                                        <div className="ml-3 flex-1">
-                                            <span className="font-medium text-slate-900">Event Organizer</span>
-                                            <p className="text-xs text-slate-600">Create and manage your events</p>
-                                        </div>
-                                    </label>
-                                </div>
-                            </div>
-
-                            {role === "organizer" && (
-                                <>
-                                    <div>
-                                        <label className="block text-sm font-medium text-slate-700 mb-2">Business Name</label>
-                                        <input
-                                            type="text"
-                                            value={businessName}
-                                            onChange={(e) => setBusinessName(e.target.value)}
-                                            placeholder="Your Event Business"
-                                            className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-sm font-medium text-slate-700 mb-2">Account Number</label>
-                                        <div className="relative">
-                                            <input
-                                                type="text"
-                                                value={accountNumber}
-                                                onChange={(e) => setAccountNumber(e.target.value)}
-                                                placeholder="0123456789"
-                                                className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 pr-10 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
-                                            />
-                                            {fetchingBankDetails && (
-                                                <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                                                    <Loader2 className="w-5 h-5 text-blue-600 animate-spin" />
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div>
-                                            <label className="block text-sm font-medium text-slate-700 mb-2">Bank Code</label>
-                                            <input
-                                                type="text"
-                                                value={bankCode}
-                                                disabled
-                                                placeholder="e.g., 058"
-                                                className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 bg-slate-50 cursor-not-allowed opacity-60"
-                                            />
-                                        </div>
-
-                                        <div>
-                                            <label className="block text-sm font-medium text-slate-700 mb-2">Account Name</label>
-                                            <input
-                                                type="text"
-                                                value={accountName}
-                                                disabled
-                                                placeholder="Auto-filled"
-                                                className="w-full border-2 border-slate-200 rounded-lg px-4 py-3 text-slate-900 placeholder-slate-400 bg-slate-50 cursor-not-allowed opacity-60"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    {bankError && (
-                                        <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                                            <p className="text-xs text-yellow-700">{bankError}</p>
-                                        </div>
-                                    )}
-
-                                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                                        <p className="text-xs text-blue-700">
-                                            Your virtual account will be created during signup to receive payments from ticket sales directly.
-                                        </p>
-                                    </div>
-                                </>
-                            )}
-
-                            <Button
-                                type="submit"
-                                disabled={loading}
-                                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 font-semibold flex items-center justify-center gap-2"
-                            >
-                                {loading && <Spinner className="w-4 h-4" />}
-                                {loading ? "Creating account..." : "Sign Up"}
-                            </Button>
-                        </form>
-
-                        <div className="mt-6 text-center">
-                            <p className="text-slate-600">
-                                Already have an account?{" "}
-                                <Link href="/auth/login" className="text-blue-600 hover:text-blue-700 font-semibold">
-                                    Sign in
-                                </Link>
-                            </p>
-                        </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium leading-none text-slate-700">First Name</label>
+                        <input
+                            type="text"
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
+                            placeholder="John"
+                            required
+                            className="flex h-11 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all"
+                        />
+                    </div>
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium leading-none text-slate-700">Last Name</label>
+                        <input
+                            type="text"
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            placeholder="Doe"
+                            required
+                            className="flex h-11 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all"
+                        />
                     </div>
                 </div>
+
+                <div className="space-y-2">
+                    <label className="text-sm font-medium leading-none text-slate-700">Email Address</label>
+                    <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        required
+                        className="flex h-11 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all"
+                    />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium leading-none text-slate-700">Password</label>
+                        <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            placeholder="••••••••"
+                            required
+                            className="flex h-11 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all"
+                        />
+                    </div>
+
+                    <div className="space-y-2">
+                        <label className="text-sm font-medium leading-none text-slate-700">Confirm</label>
+                        <input
+                            type="password"
+                            value={confirmPassword}
+                            onChange={(e) => setConfirmPassword(e.target.value)}
+                            placeholder="••••••••"
+                            required
+                            className="flex h-11 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all"
+                        />
+                    </div>
+                </div>
+
+                <div className="space-y-2 pt-2">
+                    <label className="text-sm font-medium leading-none text-slate-700">I want to...</label>
+                    <div className="grid grid-cols-2 gap-4">
+                        <label
+                            className={`flex flex-col items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all ${role === "user" ? "border-primary bg-primary/5 text-primary" : "border-slate-100 hover:border-slate-200 text-slate-600"
+                                }`}
+                        >
+                            <input
+                                type="radio"
+                                name="role"
+                                value="user"
+                                checked={role === "user"}
+                                onChange={(e) => setRole(e.target.value as "user")}
+                                className="sr-only"
+                            />
+                            <span className="font-bold">Buy Tickets</span>
+                            <span className="text-xs opacity-70 mt-1">For Attendees</span>
+                        </label>
+
+                        <label
+                            className={`flex flex-col items-center justify-center p-4 rounded-xl border-2 cursor-pointer transition-all ${role === "organizer" ? "border-primary bg-primary/5 text-primary" : "border-slate-100 hover:border-slate-200 text-slate-600"
+                                }`}
+                        >
+                            <input
+                                type="radio"
+                                name="role"
+                                value="organizer"
+                                checked={role === "organizer"}
+                                onChange={(e) => setRole(e.target.value as "organizer")}
+                                className="sr-only"
+                            />
+                            <span className="font-bold">Sell Tickets</span>
+                            <span className="text-xs opacity-70 mt-1">For Organizers</span>
+                        </label>
+                    </div>
+                </div>
+
+                {role === "organizer" && (
+                    <div className="animate-in fade-in slide-in-from-top-2 space-y-4 pt-4 border-t border-slate-100">
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium leading-none text-slate-700">Business Name</label>
+                            <input
+                                type="text"
+                                value={businessName}
+                                onChange={(e) => setBusinessName(e.target.value)}
+                                placeholder="Your Event Business"
+                                className="flex h-11 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all"
+                            />
+                        </div>
+
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium leading-none text-slate-700">Account Number</label>
+                            <div className="relative">
+                                <input
+                                    type="text"
+                                    value={accountNumber}
+                                    onChange={(e) => setAccountNumber(e.target.value)}
+                                    placeholder="0123456789"
+                                    className="flex h-11 w-full rounded-md border border-slate-200 bg-white px-3 py-2 pr-10 text-sm ring-offset-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-all"
+                                />
+                                {fetchingBankDetails && (
+                                    <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                                        <Loader2 className="w-5 h-5 text-primary animate-spin" />
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        {(bankCode || accountName) && (
+                            <div className="grid grid-cols-2 gap-4 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                                <div>
+                                    <label className="text-xs font-semibold text-slate-500 uppercase">Bank Code</label>
+                                    <div className="text-sm font-medium text-slate-900">{bankCode || '-'}</div>
+                                </div>
+                                <div>
+                                    <label className="text-xs font-semibold text-slate-500 uppercase">Account Name</label>
+                                    <div className="text-sm font-medium text-slate-900 truncat">{accountName || '-'}</div>
+                                </div>
+                            </div>
+                        )}
+
+                        {bankError && (
+                            <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                <p className="text-xs text-yellow-700">{bankError}</p>
+                            </div>
+                        )}
+
+                        <p className="text-xs text-slate-500">
+                            We use these details to create a virtual account for secure payouts.
+                        </p>
+                    </div>
+                )}
+
+                <Button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-bold shadow-lg shadow-primary/20 mt-4"
+                >
+                    {loading && <Spinner className="w-4 h-4 mr-2" />}
+                    {loading ? "Creating account..." : "Sign Up"}
+                </Button>
+            </form>
+
+            <div className="mt-6 text-center text-sm">
+                <p className="text-slate-500">
+                    Already have an account?{" "}
+                    <Link href="/auth/login" className="font-bold text-primary hover:text-primary/80 transition-colors">
+                        Sign in
+                    </Link>
+                </p>
             </div>
         </div>
     )
