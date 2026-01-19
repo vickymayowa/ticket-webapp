@@ -1,51 +1,26 @@
-import { EventForm } from '@/components/event-form'
-import { AdminEventList } from '@/components/admin-event-list'
 import { OrganizerSalesView } from '@/components/organizer-sales-view'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Plus } from 'lucide-react'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 
-export default function OrganizerPage() {
+export default function OrganizerDashboardPage() {
   return (
-    <div className="container mx-auto px-2 py-12">
-      <div className="mb-12">
-        <h1 className="text-5xl font-bold text-black">Event Dashboard</h1>
-        <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl">Create new events, manage existing ones, and track ticket sales in real-time.</p>
+    <div className="container mx-auto px-6 py-10 max-w-7xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Dashboard</h1>
+          <p className="text-slate-500">Welcome back. Here's what's happening with your events.</p>
+        </div>
+
+        <Link href="/organizer/events/new">
+          <Button className="bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-95">
+            <Plus className="w-5 h-5 mr-2" />
+            Create Event
+          </Button>
+        </Link>
       </div>
 
-      <Tabs defaultValue="create" className="w-full">
-        <TabsList className="flex justify-center gap-4 mb-8 p-0">
-          <TabsTrigger
-            value="create"
-            className="inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-blue-600 data-[state=active]:text-white"
-          >
-            Create Event
-          </TabsTrigger>
-          <TabsTrigger
-            value="manage"
-            className="inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-blue-600 data-[state=active]:text-white"
-          >
-            Manage Events
-          </TabsTrigger>
-          <TabsTrigger
-            value="sales"
-            className="inline-flex items-center justify-center rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-blue-600 data-[state=active]:text-white"
-          >
-            Sales & Analytics
-          </TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="create" className="mt-8">
-          <EventForm />
-        </TabsContent>
-
-        <TabsContent value="manage" className="mt-8">
-          <AdminEventList />
-        </TabsContent>
-
-        <TabsContent value="sales" className="mt-8">
-          <OrganizerSalesView />
-        </TabsContent>
-      </Tabs>
+      <OrganizerSalesView />
     </div>
   )
 }

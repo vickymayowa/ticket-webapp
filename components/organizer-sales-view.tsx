@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { Card } from '@/components/ui/card'
-import { Spinner } from '@/components/ui/spinner'
-import { TrendingUp, Ticket, DollarSign } from 'lucide-react'
+import { TrendingUp, Ticket, DollarSign, ArrowUpRight } from 'lucide-react'
+import { formatCurrency } from '@/lib/utils-client'
 
 interface EventSales {
     event_id: string
@@ -36,8 +36,6 @@ export function OrganizerSalesView() {
                     tickets_remaining: Number(item.tickets_remaining ?? 0),
                     total_revenue: Number(item.total_revenue ?? 0),
                 }))
-                console.log(response)
-
                 setSales(cleaned)
             } catch (error) {
                 console.error('Error fetching sales:', error)
@@ -52,169 +50,141 @@ export function OrganizerSalesView() {
 
     if (loading) {
         return (
-            <div className="flex items-center justify-center py-16">
-                <Spinner className="w-8 h-8 text-blue-600" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-pulse">
+                {[1, 2, 3].map((i) => (
+                    <div key={i} className="h-32 bg-slate-100 rounded-2xl"></div>
+                ))}
             </div>
         )
     }
 
-    const totalRevenue = sales.reduce(
-        (sum, event) => sum + (event.total_revenue ?? 0),
-        0
-    )
-
-    const totalTicketsSold = sales.reduce(
-        (sum, event) => sum + event.tickets_sold,
-        0
-    )
+    const totalRevenue = sales.reduce((sum, event) => sum + (event.total_revenue ?? 0), 0)
+    const totalTicketsSold = sales.reduce((sum, event) => sum + event.tickets_sold, 0)
 
     return (
         <div className="space-y-8">
             {/* Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <Card className="p-6 bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-sm font-medium text-blue-600 mb-1">
-                                Total Revenue
-                            </p>
-                            <p className="text-3xl font-bold text-blue-900">
-                                ₦{(totalRevenue ?? 0).toLocaleString()}
-                            </p>
+                <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                            <DollarSign className="w-5 h-5" />
                         </div>
-                        <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
-                            <DollarSign className="w-6 h-6 text-white" />
-                        </div>
+                        <span className="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full flex items-center gap-1">
+                            <ArrowUpRight className="w-3 h-3" /> +12%
+                        </span>
                     </div>
-                </Card>
+                    <div>
+                        <p className="text-sm font-medium text-slate-500">Total Revenue</p>
+                        <p className="text-3xl font-bold text-slate-900 mt-1">
+                            {formatCurrency(totalRevenue)}
+                        </p>
+                    </div>
+                </div>
 
-                <Card className="p-6 bg-gradient-to-br from-green-50 to-green-100 border-green-200">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-sm font-medium text-green-600 mb-1">
-                                Tickets Sold
-                            </p>
-                            <p className="text-3xl font-bold text-green-900">
-                                {totalTicketsSold}
-                            </p>
-                        </div>
-                        <div className="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center">
-                            <Ticket className="w-6 h-6 text-white" />
+                <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600">
+                            <Ticket className="w-5 h-5" />
                         </div>
                     </div>
-                </Card>
+                    <div>
+                        <p className="text-sm font-medium text-slate-500">Tickets Sold</p>
+                        <p className="text-3xl font-bold text-slate-900 mt-1">
+                            {totalTicketsSold.toLocaleString()}
+                        </p>
+                    </div>
+                </div>
 
-                <Card className="p-6 bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            <p className="text-sm font-medium text-purple-600 mb-1">
-                                Active Events
-                            </p>
-                            <p className="text-3xl font-bold text-purple-900">
-                                {sales.length}
-                            </p>
-                        </div>
-                        <div className="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
-                            <TrendingUp className="w-6 h-6 text-white" />
+                <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="w-10 h-10 bg-purple-50 rounded-full flex items-center justify-center text-purple-600">
+                            <TrendingUp className="w-5 h-5" />
                         </div>
                     </div>
-                </Card>
+                    <div>
+                        <p className="text-sm font-medium text-slate-500">Active Events</p>
+                        <p className="text-3xl font-bold text-slate-900 mt-1">
+                            {sales.length}
+                        </p>
+                    </div>
+                </div>
             </div>
 
             {/* Event Sales Details */}
             <div className="space-y-4">
-                <h3 className="text-2xl font-bold text-slate-900">
-                    Event Sales Breakdown
+                <h3 className="text-xl font-bold text-slate-900">
+                    Live Performance
                 </h3>
 
                 {sales.length === 0 ? (
-                    <Card className="p-12 text-center">
-                        <div className="text-6xl mb-4">📊</div>
-                        <h4 className="text-xl font-bold text-slate-900 mb-2">
-                            No Sales Data Yet
-                        </h4>
-                        <p className="text-slate-600">
-                            Create events and start selling tickets to see your sales data here.
-                        </p>
-                    </Card>
+                    <div className="bg-white p-12 text-center rounded-2xl border border-dashed border-slate-200">
+                        <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <TrendingUp className="w-8 h-8 text-slate-400" />
+                        </div>
+                        <h4 className="text-lg font-bold text-slate-900 mb-1">No Sales Data Yet</h4>
+                        <p className="text-slate-500">Create events and start selling tickets to see your sales data here.</p>
+                    </div>
                 ) : (
                     <div className="space-y-4">
                         {sales.map((event) => {
-                            const soldPercentage =
-                                (event.tickets_sold / event.total_capacity) * 100
+                            const soldPercentage = event.total_capacity > 0
+                                ? (event.tickets_sold / event.total_capacity) * 100
+                                : 0
 
                             return (
-                                <Card key={event.event_id} className="p-6">
-                                    <div className="flex items-start justify-between mb-4">
+                                <div key={event.event_id} className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all">
+                                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                                         <div>
-                                            <h4 className="text-xl font-bold text-slate-900 mb-1">
+                                            <h4 className="text-lg font-bold text-slate-900">
                                                 {event.event_title}
                                             </h4>
-                                            <p className="text-sm text-slate-600">
-                                                {new Date(event.event_date).toLocaleDateString(
-                                                    'en-US',
-                                                    {
-                                                        weekday: 'long',
-                                                        year: 'numeric',
-                                                        month: 'long',
-                                                        day: 'numeric',
-                                                    }
-                                                )}
+                                            <p className="text-sm text-slate-500 font-medium mt-1">
+                                                {new Date(event.event_date).toLocaleDateString(undefined, {
+                                                    weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
+                                                })}
                                             </p>
                                         </div>
-                                        <div className="text-right">
-                                            <p className="text-2xl font-bold text-blue-600">
-                                                ₦{(event.total_revenue ?? 0).toLocaleString()}
-                                            </p>
-                                            <p className="text-sm text-slate-600">Total Revenue</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-                                        <div className="bg-slate-50 p-4 rounded-lg">
-                                            <p className="text-sm text-slate-600 mb-1">Tickets Sold</p>
-                                            <p className="text-2xl font-bold text-slate-900">
-                                                {event.tickets_sold}
-                                            </p>
-                                        </div>
-                                        <div className="bg-slate-50 p-4 rounded-lg">
-                                            <p className="text-sm text-slate-600 mb-1">Remaining</p>
-                                            <p className="text-2xl font-bold text-slate-900">
-                                                {event.tickets_remaining}
-                                            </p>
-                                        </div>
-                                        <div className="bg-slate-50 p-4 rounded-lg">
-                                            <p className="text-sm text-slate-600 mb-1">Capacity</p>
-                                            <p className="text-2xl font-bold text-slate-900">
-                                                {event.total_capacity}
-                                            </p>
-                                        </div>
-                                        <div className="bg-slate-50 p-4 rounded-lg">
-                                            <p className="text-sm text-slate-600 mb-1">Ticket Price</p>
-                                            <p className="text-2xl font-bold text-slate-900">
-                                                ₦{(event.ticket_price ?? 0).toLocaleString()}
+                                        <div className="text-left md:text-right bg-slate-50 px-4 py-2 rounded-xl">
+                                            <p className="text-sm text-slate-500 font-medium">Revenue</p>
+                                            <p className="text-xl font-bold text-primary">
+                                                {formatCurrency(event.total_revenue ?? 0)}
                                             </p>
                                         </div>
                                     </div>
 
-                                    {/* Progress Bar */}
+                                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                                        <div>
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Sold</p>
+                                            <p className="text-lg font-bold text-slate-900">{event.tickets_sold}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Remaining</p>
+                                            <p className="text-lg font-bold text-slate-900">{event.tickets_remaining}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Capacity</p>
+                                            <p className="text-lg font-bold text-slate-900">{event.total_capacity}</p>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Price</p>
+                                            <p className="text-lg font-bold text-slate-900">{formatCurrency(event.ticket_price ?? 0)}</p>
+                                        </div>
+                                    </div>
+
                                     <div>
                                         <div className="flex items-center justify-between mb-2">
-                                            <p className="text-sm font-medium text-slate-700">
-                                                Sales Progress
-                                            </p>
-                                            <p className="text-sm font-bold text-blue-600">
-                                                {soldPercentage.toFixed(1)}%
-                                            </p>
+                                            <p className="text-xs font-bold text-slate-500 uppercase">Sales Goal</p>
+                                            <p className="text-sm font-bold text-primary">{soldPercentage.toFixed(0)}%</p>
                                         </div>
-                                        <div className="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                                        <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                                             <div
-                                                className="bg-gradient-to-r from-blue-500 to-blue-600 h-full rounded-full transition-all duration-500"
+                                                className="bg-primary h-full rounded-full transition-all duration-500"
                                                 style={{ width: `${soldPercentage}%` }}
                                             />
                                         </div>
                                     </div>
-                                </Card>
+                                </div>
                             )
                         })}
                     </div>

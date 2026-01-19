@@ -9,78 +9,76 @@ export function EventCard({ event }: { event: Event }) {
 
   return (
     <Link href={`/events/${event.id}`}>
-      <div className="card-premium group cursor-pointer overflow-hidden">
+      <div className="group bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
         {/* Event Image */}
-        <div className="relative w-full h-56 mb-5 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl overflow-hidden">
+        <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-slate-100">
           {event.image_url ? (
             <Image
-              src={event.image_url || "/placeholder.svg"}
+              src={event.image_url}
               alt={event.title}
               fill
-              className="object-cover group-hover:scale-110 transition-transform duration-300"
+              className="object-cover group-hover:scale-105 transition-transform duration-500"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-500 to-blue-600">
-              <span className="text-white text-5xl">Ticket Event Hub</span>
+            <div className="w-full h-full flex flex-col items-center justify-center bg-secondary/30 text-secondary-foreground">
+              <span className="text-4xl mb-2">🎫</span>
             </div>
           )}
 
           {event.category && (
             <div className="absolute top-3 left-3">
-              <span className="badge-primary">{event.category}</span>
+              <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-xs font-bold text-slate-900 shadow-lg">
+                {event.category}
+              </span>
             </div>
           )}
 
           {/* Availability badge */}
           <div className="absolute top-3 right-3">
-            {spotsLeft > 10 ? (
-              <span className="badge-success">Available</span>
-            ) : spotsLeft > 0 ? (
-              <span className="badge-warning">Only {spotsLeft} left</span>
-            ) : (
-              <span className="badge-error">Sold Out</span>
-            )}
+            {spotsLeft === 0 ? (
+              <span className="px-3 py-1 rounded-full bg-red-500 text-white text-xs font-bold shadow-lg">Sold Out</span>
+            ) : spotsLeft < 10 ? (
+              <span className="px-3 py-1 rounded-full bg-orange-500 text-white text-xs font-bold shadow-lg">Only {spotsLeft} left</span>
+            ) : null}
           </div>
         </div>
 
         {/* Event Info */}
-        <div className="space-y-4">
-          <div>
-            <h3 className="font-bold text-xl text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2">
+        <div className="px-1 pb-2">
+          <div className="flex justify-between items-start mb-2">
+            <h3 className="font-bold text-lg text-slate-900 group-hover:text-primary transition-colors line-clamp-1 flex-1">
               {event.title}
             </h3>
-            <p className="text-slate-600 text-sm mt-1">
-              📅 {formatDate(event.start_date)}
-            </p>
+            <span className="font-bold text-lg text-primary ml-3">
+              {event.price > 0 ? formatCurrency(event.price) : 'Free'}
+            </span>
           </div>
 
-          <p className="text-slate-600 text-sm flex items-center gap-2">
-            📍 {event.location}
+          <p className="text-slate-500 text-sm mb-4 font-medium flex items-center gap-2">
+            <span>📅 {formatDate(event.start_date)}</span>
+            <span className="w-1 h-1 rounded-full bg-slate-300"></span>
+            <span className="truncate max-w-[120px]">{event.location}</span>
           </p>
 
-          {/* Sales Progress */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-600">{event.total_tickets - event.available_tickets} of {event.total_tickets} sold</span>
-              <span className="font-semibold text-blue-600">{soldPercentage.toFixed(0)}%</span>
+          {/* Progress Bar (only if selling fast or partially sold) */}
+          {(soldPercentage > 10 && spotsLeft > 0) && (
+            <div className="space-y-1.5 mb-4">
+              <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <span>Tickets Sold</span>
+                <span className="text-primary">{soldPercentage.toFixed(0)}%</span>
+              </div>
+              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-primary rounded-full transition-all duration-300"
+                  style={{ width: `${soldPercentage}%` }}
+                />
+              </div>
             </div>
-            <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full transition-all duration-300"
-                style={{ width: `${soldPercentage}%` }}
-              />
-            </div>
-          </div>
+          )}
 
-          {/* Price and CTA */}
-          <div className="flex items-center justify-between pt-4 border-t border-slate-200">
-            <span className="text-3xl font-bold text-blue-600">
-              {formatCurrency(event.price)}
-            </span>
-            <button className="btn-primary py-2 px-4 text-sm">
-              Get Tickets
-            </button>
-          </div>
+          <button className="w-full py-2.5 rounded-xl bg-slate-50 text-slate-900 font-bold text-sm group-hover:bg-primary group-hover:text-white transition-all duration-300">
+            Get Tickets
+          </button>
         </div>
       </div>
     </Link>
